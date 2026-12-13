@@ -29,5 +29,6 @@ def test_calc():
     driver.quit()
     print("ТЕСТ ПРОЙДЕН")
 
+
 if __name__ == "__main__":
     test_calc()

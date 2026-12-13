@@ -59,5 +59,6 @@ def test_form():
     driver.quit()
     print("ТЕСТ ПРОЙДЕН")
 
+
 if __name__ == "__main__":
     test_form()

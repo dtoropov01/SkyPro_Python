@@ -11,7 +11,7 @@ class CalcPage:
 
     # Локаторы
     DELAY_INPUT = (By.ID, "delay")
-    RESULT_SCREEN = (By.ID, "spanner")
+    RESULT_SCREEN = (By.CSS_SELECTOR, "div.screen")
 
     def open(self):
         self.driver.get(self.url)
@@ -28,10 +28,9 @@ class CalcPage:
         )
         button.click()
 
-    def get_result(self, timeout: int = 50) -> str:
+    def get_result(self, expected_text, timeout: int = 50) -> str:
         wait = WebDriverWait(self.driver, timeout)
         wait.until(
-            EC.text_to_be_present_in_element(self.RESULT_SCREEN, "15")
+            EC.text_to_be_present_in_element(self.RESULT_SCREEN, expected_text)
         )
         return self.driver.find_element(*self.RESULT_SCREEN).text
-    

@@ -22,5 +22,5 @@ def test_calculator(driver):
     page.click_button("8")
     page.click_button("=")
 
-    result = page.get_result(timeout=50)
+    result = page.get_result("15", timeout=50)
     assert result == "15", f"Ожидалось 15, получено {result}"
